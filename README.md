@@ -162,6 +162,10 @@ This plugin combines functionality from:
 - [Craft CMS Contact Form](https://github.com/craftcms/contact-form) by Pixel & Tonic
 - [Craft Contact Form Extensions](https://github.com/hybridinteractive/craft-contact-form-extensions) by Hybrid Interactive
 
+## Status
+
+Active development of Simple Contact Form is paused. Prefer [Contact Form Extensions](https://github.com/hybridinteractive/craft-contact-form-extensions) for Craft 5 sites that already use Pixel and Tonic's Contact Form plugin. Useful fixes from this repo have been folded into CFE 5.1.
+
 ## Support
 
 If you find this plugin useful, consider [buying us a coffee](https://buymeacoffee.com/himp).
