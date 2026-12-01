@@ -24,6 +24,8 @@ class SendController extends Controller
 
     /**
      * Sends a contact form submission.
+     *
+     * @return Response|null
      */
     public function actionIndex(): ?Response
     {
@@ -71,9 +73,9 @@ class SendController extends Controller
         // Handle file attachments
         if ($settings->allowAttachments && isset($_FILES['attachment']) && isset($_FILES['attachment']['name'])) {
             if (is_array($_FILES['attachment']['name'])) {
-                $submission->attachment = UploadedFile::getInstancesByName('attachment');
+                $submission->attachment = UploadedFile::getInstancesByName('attachment', ensureTempFilesExist: false);
             } else {
-                $submission->attachment = UploadedFile::getInstanceByName('attachment');
+                $submission->attachment = UploadedFile::getInstanceByName('attachment', ensureTempFileExists: false);
             }
         }
 

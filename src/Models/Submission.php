@@ -10,6 +10,7 @@
 namespace hybridinteractive\SimpleContactForm\Models;
 
 use craft\base\Model;
+use craft\helpers\ConfigHelper;
 use craft\web\UploadedFile;
 
 /**
@@ -81,6 +82,19 @@ class Submission extends Model
             ['fromName', 'trim'],
             ['subject', 'trim'],
             ['message', 'validateMessage'],
+        ];
+    }
+
+    /**
+     * @inheritdoc
+     */
+    protected function defineRules(): array
+    {
+        return [
+            ['attachment', 'file',
+                'maxSize' => ConfigHelper::sizeInBytes(\Craft::$app->getConfig()->getGeneral()->maxUploadFileSize),
+                'maxFiles' => 0,
+            ],
         ];
     }
 

@@ -35,6 +35,7 @@ A comprehensive contact form plugin for Craft CMS that combines the functionalit
 - **Sender Text**: Text prepended to the "From" name in emails
 - **Subject Text**: Text prepended to email subjects
 - **Allow Attachments**: Enable/disable file upload support
+- Attachments respect Craft's `maxUploadFileSize` setting and PHP's upload limits.
 - **Success Flash Message**: Message shown after successful form submission
 
 ### Database Settings
@@ -44,6 +45,7 @@ A comprehensive contact form plugin for Craft CMS that combines the functionalit
 - **Enable template overwrite**: Allow custom email templates
 - **Notification Template**: Custom template for notification emails
 - **Enable confirmation emails**: Send confirmation emails to form submitters
+- Failed notifications return a form error and do not send a confirmation email.
 - **Confirmation Template**: Custom template for confirmation emails
 - **Confirmation Subject**: Subject line for confirmation emails
 

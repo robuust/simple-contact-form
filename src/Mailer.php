@@ -38,7 +38,10 @@ class Mailer extends Component
     /**
      * Sends an email submitted through a contact form.
      *
+     * @param Submission $submission The submitted form data
      * @param  bool  $runValidation  Whether the section should be validated
+     *
+     * @return bool Whether the notification was sent successfully
      *
      * @throws InvalidConfigException if the plugin settings don't validate
      */
@@ -131,7 +134,9 @@ class Mailer extends Component
 
         foreach ($event->toEmails as $toEmail) {
             $message->setTo($toEmail);
-            $mailer->send($message);
+            if (!$mailer->send($message)) {
+                return false;
+            }
         }
 
         // Fire a message sent event (formerly 'afterSend')
